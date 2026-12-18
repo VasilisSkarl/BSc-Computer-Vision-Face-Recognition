@@ -14,16 +14,19 @@ X = df.drop(columns=['ταυτότητα']).astype(float)
 y = LabelEncoder().fit_transform(df['ταυτότητα'])
 y_cat = to_categorical(y)
 
-# Feature normalization
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
+# Train/test split (before scaling to prevent test set leakage)
+x_train, x_test, y_train, y_test = train_test_split(
+    X, y_cat, test_size=0.25, stratify=y, random_state=42
+)
 
-# Train/test split
-x_train, x_test, y_train, y_test = train_test_split(X_scaled, y_cat, test_size=0.25, stratify=y, random_state=42)
+# Feature normalization (fit only on training data)
+scaler = StandardScaler()
+x_train = scaler.fit_transform(x_train)
+x_test = scaler.transform(x_test)
 
 # Build the neural network
 model = Sequential([
-    Dense(256, activation='relu', input_shape=(X.shape[1],)),
+    Dense(256, activation='relu', input_shape=(x_train.shape[1],)),
     Dropout(0.3),
     Dense(128, activation='relu'),
     Dropout(0.3),
@@ -40,5 +43,5 @@ y_pred_probs = model.predict(x_test)
 y_pred = y_pred_probs.argmax(axis=1)
 y_true = y_test.argmax(axis=1)
 
-print("Ακρίβεια:", accuracy_score(y_true, y_pred))
+print("Accuracy:", accuracy_score(y_true, y_pred))
 print(classification_report(y_true, y_pred))
