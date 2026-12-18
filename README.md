@@ -8,7 +8,7 @@ Repository Files:
 1. dataset.csv
    - Contains 300 synthetic records (100 for each identity)
    - Each record consists of 128 numerical features, structured to simulate real facial embeddings.
-   - Target column: 'Identity' (Classes: 'Person_1', 'Person_2', 'Person_3')
+   - Target column: 'ταυτότητα' (Identity) — Classes: 'Άτομο_1', 'Άτομο_2', 'Άτομο_3'
 
 2. recognition.py
    - Trains a Multi-Layer Perceptron (MLP) neural network to predict identities
